@@ -3,33 +3,41 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
-  Globe,
-  Palette,
-  Zap,
+  SiHtml5,
+  SiCss,
+  SiJavascript,
+  SiBootstrap,
+  SiPython,
+  SiC,
+  SiCplusplus,
+  SiOpenjdk,
+  SiMysql,
+  SiGit,
+  SiGithub,
+  SiLinux,
+  SiGnubash,
+  SiGooglechrome,
+  SiReact,
+  SiKalilinux,
+} from 'react-icons/si';
+import {
   Layers,
-  Monitor,
-  Terminal,
+  Code2,
+  GraduationCap,
   Wrench,
-  Settings,
-  Coffee,
+  Monitor,
   Database,
+  Cpu,
+  HardDrive,
+  Shield,
+  Wifi,
   TreePine,
   Calculator,
   Puzzle,
-  Cpu,
-  HardDrive,
   FileCode,
-  Wifi,
-  Shield,
-  GitBranch,
-  Github,
-  Code2,
-  TerminalSquare,
-  Chrome,
-  Atom,
-  GraduationCap,
-  type LucideIcon,
+  Terminal,
 } from 'lucide-react';
+import type { IconType } from 'react-icons';
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -42,95 +50,107 @@ interface Skill {
   name: string;
   percentage: number;
   category: SkillCategory;
-  icon: LucideIcon;
+  icon: IconType;
+  iconColor: string;     // brand colour for the real icon
   description: string;
 }
 
 /* ------------------------------------------------------------------ */
-/*  Skills data with descriptions & icons                              */
+/*  Skills data — REAL brand icons with official brand colours         */
 /* ------------------------------------------------------------------ */
 
 const skillsData: Skill[] = [
-  // ── Front-End Core ────────────────────────────────────────────────
+  // ── Front-End Core ──────────────────────────────────────────────
   {
     name: 'HTML5',
     percentage: 95,
     category: 'Front-End Core',
-    icon: Globe,
+    icon: SiHtml5,
+    iconColor: '#E34F26',
     description: 'Semantic markup, accessibility, SEO-friendly structure',
   },
   {
     name: 'CSS3',
     percentage: 95,
     category: 'Front-End Core',
-    icon: Palette,
+    icon: SiCss,
+    iconColor: '#1572B6',
     description: 'Animations, Grid, Flexbox, custom properties, responsive',
   },
   {
-    name: 'JavaScript (ES6+)',
+    name: 'JavaScript',
     percentage: 90,
     category: 'Front-End Core',
-    icon: Zap,
-    description: 'DOM manipulation, async/await, closures, modules',
+    icon: SiJavascript,
+    iconColor: '#F7DF1E',
+    description: 'DOM manipulation, async/await, closures, ES6+ modules',
   },
   {
     name: 'Bootstrap 5',
     percentage: 92,
     category: 'Front-End Core',
-    icon: Layers,
+    icon: SiBootstrap,
+    iconColor: '#7952B3',
     description: 'Grid system, components, utility classes, responsive',
   },
   {
-    name: 'Responsive Web Design',
+    name: 'Responsive Design',
     percentage: 92,
     category: 'Front-End Core',
     icon: Monitor,
+    iconColor: '#10b981',
     description: 'Mobile-first, media queries, fluid layouts, breakpoints',
   },
 
-  // ── Programming ───────────────────────────────────────────────────
+  // ── Programming ─────────────────────────────────────────────────
   {
     name: 'Python',
     percentage: 90,
     category: 'Programming',
-    icon: Terminal,
+    icon: SiPython,
+    iconColor: '#3776AB',
     description: 'Scripting, automation, data structures, algorithms',
   },
   {
     name: 'C',
     percentage: 50,
     category: 'Programming',
-    icon: Wrench,
+    icon: SiC,
+    iconColor: '#A8B9CC',
     description: 'Low-level programming, memory management, pointers',
   },
   {
     name: 'C++',
     percentage: 45,
     category: 'Programming',
-    icon: Settings,
+    icon: SiCplusplus,
+    iconColor: '#00599C',
     description: 'OOP concepts, STL, data structures implementation',
   },
   {
     name: 'Java',
     percentage: 40,
     category: 'Programming',
-    icon: Coffee,
-    description: 'Object-oriented design, collections, multithreading basics',
+    icon: SiOpenjdk,
+    iconColor: '#ED8B00',
+    description: 'Object-oriented design, collections, multithreading',
   },
   {
     name: 'SQL',
     percentage: 40,
     category: 'Programming',
-    icon: Database,
+    icon: SiMysql,
+    iconColor: '#4479A1',
     description: 'Queries, joins, subqueries, database manipulation',
   },
 
-  // ── Computer Science ──────────────────────────────────────────────
+  // ── Computer Science ────────────────────────────────────────────
   {
     name: 'Data Structures',
     percentage: 45,
     category: 'Computer Science',
     icon: TreePine,
+    iconColor: '#F59E0B',
     description: 'Arrays, linked lists, trees, graphs, hash tables',
   },
   {
@@ -138,6 +158,7 @@ const skillsData: Skill[] = [
     percentage: 92,
     category: 'Computer Science',
     icon: Calculator,
+    iconColor: '#F59E0B',
     description: 'Sorting, searching, dynamic programming, recursion',
   },
   {
@@ -145,6 +166,7 @@ const skillsData: Skill[] = [
     percentage: 50,
     category: 'Computer Science',
     icon: Puzzle,
+    iconColor: '#F59E0B',
     description: 'Encapsulation, inheritance, polymorphism, abstraction',
   },
   {
@@ -152,6 +174,7 @@ const skillsData: Skill[] = [
     percentage: 90,
     category: 'Computer Science',
     icon: Cpu,
+    iconColor: '#F59E0B',
     description: 'Logic gates, combinational & sequential circuits',
   },
   {
@@ -159,13 +182,15 @@ const skillsData: Skill[] = [
     percentage: 90,
     category: 'Computer Science',
     icon: HardDrive,
+    iconColor: '#F59E0B',
     description: 'CPU architecture, memory hierarchy, instruction sets',
   },
   {
     name: 'Assembly Language',
     percentage: 90,
     category: 'Computer Science',
-    icon: FileCode,
+    icon: Terminal,
+    iconColor: '#F59E0B',
     description: 'Low-level instructions, registers, system programming',
   },
   {
@@ -173,6 +198,7 @@ const skillsData: Skill[] = [
     percentage: 40,
     category: 'Computer Science',
     icon: Database,
+    iconColor: '#F59E0B',
     description: 'Relational databases, normalization, ER diagrams',
   },
   {
@@ -180,76 +206,85 @@ const skillsData: Skill[] = [
     percentage: 90,
     category: 'Computer Science',
     icon: Wifi,
+    iconColor: '#F59E0B',
     description: 'Networking fundamentals, data communication, protocols',
   },
   {
     name: 'Cyber Security',
     percentage: 70,
     category: 'Computer Science',
-    icon: Shield,
-    description: 'Security fundamentals, threats, encryption basics',
+    icon: SiKalilinux,
+    iconColor: '#F59E0B',
+    description: 'Security fundamentals, threats, encryption, penetration testing',
   },
 
-  // ── Dev Tools ─────────────────────────────────────────────────────
+  // ── Dev Tools ───────────────────────────────────────────────────
   {
     name: 'Git',
     percentage: 80,
     category: 'Dev Tools',
-    icon: GitBranch,
+    icon: SiGit,
+    iconColor: '#F05032',
     description: 'Version control, branching, merging, conflict resolution',
   },
   {
     name: 'GitHub',
     percentage: 78,
     category: 'Dev Tools',
-    icon: Github,
+    icon: SiGithub,
+    iconColor: '#ffffff',
     description: 'Repositories, pull requests, issues, collaboration',
   },
   {
     name: 'VS Code',
     percentage: 80,
     category: 'Dev Tools',
-    icon: Code2,
+    icon: FileCode,
+    iconColor: '#8b5cf6',
     description: 'Extensions, debugging, terminal, custom workspaces',
   },
   {
     name: 'Linux',
     percentage: 75,
     category: 'Dev Tools',
-    icon: TerminalSquare,
-    description: 'File system, permissions, shell scripting, package management',
+    icon: SiLinux,
+    iconColor: '#FCC624',
+    description: 'File system, permissions, shell scripting, packages',
   },
   {
     name: 'Linux Terminal',
     percentage: 75,
     category: 'Dev Tools',
-    icon: Terminal,
+    icon: SiGnubash,
+    iconColor: '#4EAA25',
     description: 'CLI commands, piping, redirection, process management',
   },
   {
     name: 'Chrome DevTools',
     percentage: 70,
     category: 'Dev Tools',
-    icon: Chrome,
+    icon: SiGooglechrome,
+    iconColor: '#4285F4',
     description: 'Debugging, performance profiling, network inspection',
   },
   {
     name: 'React',
     percentage: 45,
     category: 'Dev Tools',
-    icon: Atom,
+    icon: SiReact,
+    iconColor: '#61DAFB',
     description: 'Components, hooks, state management (currently learning)',
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Filter tabs configuration                                          */
+/*  Filter tabs                                                        */
 /* ------------------------------------------------------------------ */
 
-const filterTabs: { label: string; value: FilterTab; icon: LucideIcon }[] = [
+const filterTabs: { label: string; value: FilterTab; icon: IconType }[] = [
   { label: 'All', value: 'All', icon: Layers },
-  { label: 'Front-End', value: 'Front-End Core', icon: Globe },
-  { label: 'Programming', value: 'Programming', icon: Code2 },
+  { label: 'Front-End', value: 'Front-End Core', icon: Code2 },
+  { label: 'Programming', value: 'Programming', icon: Terminal },
   { label: 'CS Fundamentals', value: 'Computer Science', icon: GraduationCap },
   { label: 'Dev Tools', value: 'Dev Tools', icon: Wrench },
 ];
@@ -297,7 +332,7 @@ const categoryConfig: Record<
 };
 
 /* ------------------------------------------------------------------ */
-/*  Circular Progress – 80px with gradient stroke & gold glow on hover */
+/*  Circular Progress Ring                                             */
 /* ------------------------------------------------------------------ */
 
 function CircularProgress({
@@ -313,48 +348,32 @@ function CircularProgress({
   isInView: boolean;
   delay?: number;
 }) {
-  const size = 80;
-  const strokeWidth = 5;
+  const size = 72;
+  const strokeWidth = 4.5;
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percentage / 100) * circumference;
   const center = size / 2;
-
-  /* Unique gradient ID so multiple SVGs don't collide */
-  const gradientId = `grad-${strokeStart.replace('#', '')}-${percentage}`;
+  const gradientId = `sk-${strokeStart.replace('#', '')}-${percentage}`;
 
   return (
     <div className="relative flex-shrink-0" style={{ width: size, height: size }}>
-      {/* Golden glow overlay — visible on hover via parent group */}
-      <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ boxShadow: `0 0 18px 4px rgba(212,175,55,0.35)` }}
-      />
-
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="drop-shadow-sm">
-        {/* Gradient definition for the progress ring */}
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor={strokeStart} />
             <stop offset="100%" stopColor={strokeEnd} />
           </linearGradient>
         </defs>
-
-        {/* Background track */}
+        {/* Track */}
         <circle
-          cx={center}
-          cy={center}
-          r={radius}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={strokeWidth}
+          cx={center} cy={center} r={radius}
+          fill="none" stroke="currentColor" strokeWidth={strokeWidth}
           className="text-muted/20"
         />
-
-        {/* Animated progress ring with gradient stroke */}
+        {/* Progress arc */}
         <motion.circle
-          cx={center}
-          cy={center}
-          r={radius}
+          cx={center} cy={center} r={radius}
           fill="none"
           stroke={`url(#${gradientId})`}
           strokeWidth={strokeWidth}
@@ -363,15 +382,11 @@ function CircularProgress({
           initial={{ strokeDashoffset: circumference }}
           animate={isInView ? { strokeDashoffset: offset } : { strokeDashoffset: circumference }}
           transition={{ duration: 1.4, ease: 'easeInOut', delay }}
-          style={{ filter: 'drop-shadow(0 0 4px rgba(212,175,55,0.15))' }}
         />
       </svg>
-
-      {/* Percentage label in the centre */}
+      {/* Center % */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-sm font-bold text-foreground">
-          {percentage}%
-        </span>
+        <span className="text-[11px] font-bold text-foreground">{percentage}%</span>
       </div>
     </div>
   );
@@ -389,44 +404,50 @@ function SkillCard({ skill, index, isInView }: { skill: Skill; index: number; is
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.85, y: 24 }}
+      initial={{ opacity: 0, scale: 0.9, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.85, y: -12 }}
-      transition={{
-        duration: 0.4,
-        delay: index * 0.025,
-        layout: { type: 'spring', stiffness: 280, damping: 28 },
-      }}
+      exit={{ opacity: 0, scale: 0.9, y: -10 }}
+      transition={{ duration: 0.35, delay: index * 0.02, layout: { type: 'spring', stiffness: 300, damping: 28 } }}
       onMouseEnter={() => setExpanded(true)}
       onMouseLeave={() => setExpanded(false)}
       className="group"
     >
-      <div
-        className={`
-          gradient-border rounded-2xl overflow-hidden transition-all duration-400 ${config.border}
-        `}
-      >
+      <div className={`gradient-border rounded-2xl overflow-hidden transition-all duration-400 ${config.border}`}>
         <div
           className={`
-            glass rounded-2xl p-5 flex flex-col items-center gap-3
+            glass rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-3 relative
             transition-all duration-400 ${config.bg}
-            ${expanded ? 'ring-1 ring-[#D4AF37]/30' : ''}
+            ${expanded ? 'ring-1 ring-[#D4AF37]/30 shadow-[0_0_24px_rgba(212,175,55,0.1)]' : ''}
           `}
         >
-          {/* ── Top row: icon + category badge ──────────────────── */}
-          <div className="w-full flex items-center justify-between">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${config.stroke}25, ${config.strokeEnd}15)` }}
-            >
-              <SkillIcon className="w-4.5 h-4.5" style={{ color: config.stroke }} strokeWidth={2} />
-            </div>
-            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${config.badge}`}>
-              {skill.category === 'Computer Science' ? 'CS' : skill.category.split(' ')[0]}
-            </span>
+          {/* ── Brand icon — large, prominent ─────────────────── */}
+          <div
+            className="w-12 h-12 rounded-xl flex items-center justify-center relative transition-all duration-300
+              group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+            style={{
+              background: `linear-gradient(135deg, ${skill.iconColor}20, ${skill.iconColor}08)`,
+              border: `1px solid ${skill.iconColor}30`,
+            }}
+          >
+            <SkillIcon
+              className="w-7 h-7 transition-colors duration-300"
+              style={{ color: skill.iconColor }}
+            />
+            {/* Gold glow ring on hover */}
+            <div className="absolute inset-0 rounded-xl ring-1 ring-[#D4AF37]/0 group-hover:ring-[#D4AF37]/50 transition-all duration-300" />
           </div>
 
-          {/* ── Circular progress ──────────────────────────────── */}
+          {/* ── Category badge ────────────────────────────────── */}
+          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${config.badge}`}>
+            {skill.category === 'Computer Science' ? 'CS' : skill.category.split(' ')[0]}
+          </span>
+
+          {/* ── Skill name ────────────────────────────────────── */}
+          <h3 className={`font-[family-name:var(--font-poppins)] text-sm font-semibold text-center leading-tight ${config.text}`}>
+            {skill.name}
+          </h3>
+
+          {/* ── Circular progress ring ────────────────────────── */}
           <CircularProgress
             percentage={skill.percentage}
             strokeStart={config.stroke}
@@ -435,49 +456,31 @@ function SkillCard({ skill, index, isInView }: { skill: Skill; index: number; is
             delay={0.15 + index * 0.02}
           />
 
-          {/* ── Skill name ─────────────────────────────────────── */}
-          <h3
-            className={`
-              font-[family-name:var(--font-poppins)] text-sm font-semibold text-center
-              leading-tight ${config.text}
-            `}
-          >
-            {skill.name}
-          </h3>
-
-          {/* ── Expandable description (hover to reveal) ──────── */}
+          {/* ── Expandable description ────────────────────────── */}
           <AnimatePresence>
             {expanded && (
               <motion.p
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="text-xs text-muted-foreground text-center leading-relaxed overflow-hidden w-full"
+                transition={{ duration: 0.25 }}
+                className="text-[11px] text-muted-foreground text-center leading-relaxed overflow-hidden w-full"
               >
                 {skill.description}
               </motion.p>
             )}
           </AnimatePresence>
 
-          {/* ── Linear progress bar at the bottom ──────────────── */}
-          <div className="w-full h-1.5 rounded-full bg-muted/25 overflow-hidden mt-auto">
+          {/* ── Linear progress bar ───────────────────────────── */}
+          <div className="w-full h-1 rounded-full bg-muted/25 overflow-hidden mt-auto">
             <motion.div
               className="h-full rounded-full"
-              style={{
-                background: `linear-gradient(90deg, ${config.stroke}, ${config.strokeEnd})`,
-              }}
+              style={{ background: `linear-gradient(90deg, ${config.stroke}, ${config.strokeEnd})` }}
               initial={{ width: 0 }}
               animate={isInView ? { width: `${skill.percentage}%` } : { width: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 + index * 0.02 }}
             />
           </div>
-
-          {/* ── Hover glow overlay ─────────────────────────────── */}
-          <div
-            className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-            style={{ boxShadow: `inset 0 0 40px ${config.stroke}10` }}
-          />
         </div>
       </div>
     </motion.div>
@@ -507,13 +510,9 @@ export default function Skills() {
       : skillsData.filter((s) => s.category === activeFilter);
 
   return (
-    <section
-      id="skills"
-      ref={sectionRef}
-      className="section-padding relative animated-bg"
-    >
+    <section id="skills" ref={sectionRef} className="section-padding relative">
       <div className="max-w-7xl mx-auto">
-        {/* ── Section Heading ──────────────────────────────────────── */}
+        {/* ── Section Heading ──────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
@@ -534,7 +533,7 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* ── Category Filter Tabs ─────────────────────────────────── */}
+        {/* ── Category Filter Tabs ─────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
@@ -566,29 +565,22 @@ export default function Skills() {
                 <IconComp className="w-4 h-4" />
                 <span className="hidden sm:inline">{tab.label}</span>
                 <span className="sm:hidden">{tab.label.slice(0, 4)}</span>
-                {isActive && (
-                  <span className="text-xs opacity-70">({count})</span>
-                )}
+                {isActive && <span className="text-xs opacity-70">({count})</span>}
               </button>
             );
           })}
         </motion.div>
 
-        {/* ── Skills Grid ──────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6">
+        {/* ── Skills Grid ──────────────────────────────────────── */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill, index) => (
-              <SkillCard
-                key={skill.name}
-                skill={skill}
-                index={index}
-                isInView={isInView}
-              />
+              <SkillCard key={skill.name} skill={skill} index={index} isInView={isInView} />
             ))}
           </AnimatePresence>
         </div>
 
-        {/* ── Category Legend ───────────────────────────────────────── */}
+        {/* ── Category Legend ──────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
@@ -596,21 +588,17 @@ export default function Skills() {
           className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-12"
         >
           {(Object.entries(categoryConfig) as [SkillCategory, typeof categoryConfig[SkillCategory]][]).map(
-            ([category, cfg]) => {
-              return (
-                <div key={category} className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <div
-                    className="w-3 h-3 rounded-full"
-                    style={{
-                      background: `linear-gradient(135deg, ${cfg.stroke}, ${cfg.strokeEnd})`,
-                    }}
-                  />
-                  <span>
-                    {category} ({skillsData.filter((s) => s.category === category).length})
-                  </span>
-                </div>
-              );
-            },
+            ([category, cfg]) => (
+              <div key={category} className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div
+                  className="w-3 h-3 rounded-full"
+                  style={{ background: `linear-gradient(135deg, ${cfg.stroke}, ${cfg.strokeEnd})` }}
+                />
+                <span>
+                  {category} ({skillsData.filter((s) => s.category === category).length})
+                </span>
+              </div>
+            ),
           )}
         </motion.div>
       </div>
