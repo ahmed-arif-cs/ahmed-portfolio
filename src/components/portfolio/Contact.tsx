@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Mail, Phone, Linkedin, Github, MapPin, Send, User } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, MapPin, Send, User, MessageCircle, Landmark, GraduationCap, Sun, Music } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface ContactInfoItem {
@@ -41,6 +41,13 @@ const contactInfo: ContactInfoItem[] = [
     external: true,
   },
   {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: '+92 303 6510712',
+    href: 'https://wa.me/923036510712',
+    external: true,
+  },
+  {
     icon: MapPin,
     label: 'Location',
     value: 'Bahawalpur, Punjab, Pakistan',
@@ -54,7 +61,7 @@ const leftVariants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as const },
   },
 };
 
@@ -63,7 +70,7 @@ const rightVariants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as const },
   },
 };
 
@@ -80,7 +87,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' },
+    transition: { duration: 0.5, ease: 'easeOut' as const },
   },
 };
 
@@ -138,7 +145,7 @@ export default function Contact() {
     // Simulate submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    toast.success('Message sent successfully! 🎉', {
+    toast.success('Message sent successfully!', {
       description: `Thank you ${formData.name}, I'll get back to you within 24 hours.`,
     });
 
@@ -376,31 +383,84 @@ export default function Contact() {
               </form>
             </div>
 
-            {/* ── Google Maps Placeholder ── */}
-            <div className="glass gradient-border rounded-2xl p-6 sm:p-8 mt-6">
-              <h3 className="font-[family-name:var(--font-poppins)] text-lg sm:text-xl font-bold text-foreground mb-4">
+            {/* ── My Location — Real Map + Description ── */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' as const }}
+              className="glass gradient-border rounded-2xl p-6 sm:p-8 mt-6"
+            >
+              <h3 className="font-[family-name:var(--font-poppins)] text-lg sm:text-xl font-bold text-foreground mb-5">
                 My <span className="gradient-text-gold">Location</span>
               </h3>
-              <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#D4AF37]/10 to-[#FFD700]/5 border border-gold/20">
-                {/* Stylized Map Placeholder */}
-                <div className="w-full h-48 sm:h-56 flex flex-col items-center justify-center gap-4 p-6">
-                  <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37]/20 to-[#FFD700]/10 border border-gold/30 flex items-center justify-center">
-                      <MapPin className="w-7 h-7 text-gold" />
-                    </div>
-                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-gold/40 rounded-full blur-sm" />
-                  </div>
-                  <div className="text-center">
-                    <p className="font-[family-name:var(--font-poppins)] text-base font-semibold text-foreground mb-1">
-                      Bahawalpur, Punjab
-                    </p>
-                    <p className="font-[family-name:var(--font-inter)] text-sm text-muted-foreground">
-                      Pakistan
-                    </p>
-                  </div>
+
+              {/* Embedded Google Map */}
+              <div className="rounded-xl overflow-hidden border border-gold/20 shadow-[0_0_30px_rgba(212,175,55,0.08)]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d109436.27770593917!2d71.58345275!3d29.35441935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b89f8e1b0b0b1%3A0x8d4e3d0e0e0e0e0e!2sBahawalpur%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+                  className="w-full h-64 rounded-xl border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Bahawalpur, Pakistan on Google Maps"
+                />
+              </div>
+
+              {/* Bahawalpur Description */}
+              <div className="mt-6">
+                <h4 className="font-[family-name:var(--font-poppins)] text-base sm:text-lg font-bold gradient-text-gold mb-3">
+                  Bahawalpur — The City of Palaces
+                </h4>
+                <div className="space-y-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-[family-name:var(--font-inter)]">
+                  <p>
+                    Located in the heart of southern Punjab, Pakistan, Bahawalpur is a city steeped in royal heritage and cultural richness. Once the capital of the former princely state of Bahawalpur, the city is renowned for its stunning palaces including Noor Mahal, Sadiq Garh Palace, and Darbar Mahal — architectural marvels that blend Mughal, Arabic, and European styles.
+                  </p>
+                  <p>
+                    The city is home to the prestigious Islamia University of Bahawalpur, one of the largest universities in southern Punjab, making it a vibrant hub of education and youth culture. Surrounded by the vast Cholistan Desert to the south and the fertile Sutlej River valley, Bahawalpur offers a unique blend of traditional Punjabi culture and modern development.
+                  </p>
+                  <p>
+                    From the annual Cholistan Desert Jeep Rally to the historic Derawar Fort, the region is full of life, adventure, and tradition. I&apos;m proud to call this remarkable city my home, where ancient heritage meets the digital future.
+                  </p>
                 </div>
               </div>
-              <div className="mt-4">
+
+              {/* City Highlights Mini-Cards */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(
+                  [
+                    { icon: Landmark, title: 'Royal Heritage', desc: 'Home to Noor Mahal, Sadiq Garh Palace, and Darbar Mahal' },
+                    { icon: GraduationCap, title: 'Education Hub', desc: 'Islamia University of Bahawalpur, a major academic center' },
+                    { icon: Sun, title: 'Cholistan Desert', desc: 'Gateway to the vast Cholistan Desert and Derawar Fort' },
+                    { icon: Music, title: 'Cultural Richness', desc: 'Annual Jeep Rally, vibrant festivals, and Punjabi traditions' },
+                  ] as const
+                ).map((highlight, idx) => {
+                  const HighlightIcon = highlight.icon;
+                  return (
+                  <motion.div
+                    key={highlight.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.45, delay: 0.5 + idx * 0.08, ease: 'easeOut' as const }}
+                    className="group flex items-start gap-3 rounded-xl bg-gradient-to-br from-[#D4AF37]/8 to-transparent border border-[#D4AF37]/15 p-4 hover:border-[#D4AF37]/35 hover:shadow-[0_0_18px_rgba(212,175,55,0.1)] transition-all duration-300"
+                  >
+                    <div className="flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300">
+                      <HighlightIcon className="w-5 h-5 text-gold" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-[family-name:var(--font-poppins)] text-sm font-semibold text-foreground group-hover:text-gold transition-colors duration-300">
+                        {highlight.title}
+                      </p>
+                      <p className="font-[family-name:var(--font-inter)] text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                        {highlight.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Open in Maps Link */}
+              <div className="mt-5">
                 <a
                   href="https://www.google.com/maps/place/Bahawalpur,+Punjab,+Pakistan"
                   target="_blank"
@@ -411,7 +471,7 @@ export default function Contact() {
                   Open in Google Maps
                 </a>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

@@ -1,0 +1,436 @@
+     1→---
+     2→Task ID: 1
+     3→Agent: Super Z (Main)
+     4→Task: Build premium front-end developer portfolio website for Muhammad Ahmed
+     5→
+     6→Work Log:
+     7→- Initialized fullstack dev environment with Next.js 16, TypeScript, Tailwind CSS 4
+     8→- Created comprehensive globals.css with gold luxury theme, glassmorphism, custom cursor, scrollbar, animations
+     9→- Configured layout.tsx with Poppins, Inter, Manrope, Space Grotesk fonts, ThemeProvider, SEO metadata
+    10→- Built 25+ portfolio components in parallel batches using subagents
+    11→- Fixed lucide-react import error (FontFamily → LetterText)
+    12→- Verified: all 20 sections render, navigation works, theme toggle works, mobile responsive, hamburger menu works
+    13→- Browser verified: 21 sections, 20 headings, all interactive elements functional
+    14→
+    15→Stage Summary:
+    16→- Complete premium portfolio website with gold luxury theme
+    17→- 20+ sections: Hero, Skills Marquee, About, Who I Am, Skills, Tools, Services, Projects, GitHub, Education, Journey, Experience, Achievements, Testimonials, Ratings, Blogs, FAQ, CV, Contact, Share, Newsletter, Footer
+    18→- Features: dark/light mode, custom cursor, scroll progress, typing effect, animated counters, infinite marquee, FAQ accordion, project filtering, contact form, newsletter subscription, share portfolio, CV viewer, floating buttons
+    19→- All verified in browser (desktop + mobile)
+    20→
+    21→---
+    22→Task ID: 4
+    23→Agent: Services Rewrite Agent
+    24→Task: Completely rewrite Services.tsx with better icons, categorization, and presentation
+    25→
+    26→Work Log:
+    27→- Read existing Services.tsx (19 services with generic/repeated icons, 4-col cramped grid)
+    28→- Replaced all 19 services with unique, appropriate lucide-react icons (Code2, Monitor, Rocket, UserCircle, Palette, RefreshCw, Brush, Gauge, Search, Zap, Globe, Bug, FileCode2, Settings, ShoppingCart, Wrench, MousePointerClick, LayoutGrid, GraduationCap, Building2)
+    29→- Organized 19 services into 5 clear categories: Web Development (4), Design & UX (3), Optimization (4), Maintenance (3), Specialized (5)
+    30→- Added emoji watermark background to each card (subtle, hover-interactive opacity)
+    31→- Upgraded to 1/2/3-column responsive grid (was 4-col cramped)
+    32→- Enlarged icon containers to 56px with gold gradient background and hover glow
+    33→- Added gold accent line under each card icon, optional Sparkles badges (Popular, Available, Quick Fix, etc.)
+    34→- Added "Learn more" CTA hint with ArrowRight on each card
+    35→- Hover effects: lift (-translate-y-1), gold glow shadow, border color change, title color shift
+    36→- New section heading: "What I Offer" subtitle in gold, "Services & Solutions" with gold gradient, descriptive paragraph
+    37→- Category headings with Layers icon, title, accent badge (Core/Creative/Performance/Support/Niche), decorative gradient line
+    38→- Used all required style classes (section-padding, glass, card-hover → gradient-border, gradient-text-gold, text-gold, Poppins/Inter fonts)
+    39→- TypeScript verified: zero errors (fixed framer-motion Variants type issues with `as const`)
+    40→- Dev server: page compiles and serves 200 OK
+    41→
+    42→Stage Summary:
+    43→- Services section completely rewritten with professional categorization and unique icons
+    44→- 5 service categories with 19 unique services, each with distinct lucide icon + emoji watermark
+    45→- Enhanced card design: 56px gold gradient icon, hover glow/lift, gold accent line, optional badges, CTA hints
+    46→- Responsive 1→2→3 column grid, proper breathing room (p-6/p-7 padding)
+    47→
+    48→---
+    49→Task ID: 5
+    50→Agent: Projects Rewrite Agent
+    51→Task: Completely rewrite Projects.tsx with 9 real projects, better design, filters, stats
+    52→
+    53→Work Log:
+    54→- Read existing Projects.tsx (6 demo projects, single "Front-End" category, basic design)
+    55→- Replaced with 9 real, functionally workable project descriptions with accurate tech stacks
+    56→- Projects: Premium Portfolio (Next.js/TS/Tailwind/Framer Motion), ShopEase E-Commerce, WeatherVision Dashboard, TaskFlow Manager, DevBlog Platform, CryptoTracker Pro, QuizMaster App, Markdown Editor, Calculator Pro
+    57→- Added 5 category filters: All, Web App, Dashboard, Utility, E-Commerce (replaced single Front-End filter)
+    58→- Each filter button shows count badge for its category
+    59→- Enhanced card design: taller hero area (h-52/h-56), floating decorative circles, gold glow border on hover
+    60→- "Featured" gold badge with Sparkles icon on Portfolio project
+    61→- "Updated" emerald badge with Clock icon on recently updated projects
+    62→- Star count display with filled yellow star icon per project
+    63→- Section heading: "My Work" subtitle in gold, "Featured Projects" with gold gradient, descriptive paragraph
+    64→- Larger project icons (w-18/w-20) with enhanced hover (scale, rotate, glow shadow)
+    65→- Hover overlay with full "GitHub" + "Live Demo" buttons (not just icon circles)
+    66→- Always-visible action buttons at card bottom with gold styling
+    67→- Search also matches tech tags (not just title/description)
+    68→- Unique gradient colors + lucide icons per project (Layout, ShoppingCart, Cloud, ListTodo, FileText, TrendingUp, Brain, FileCode, Calculator)
+    69→- Used all required style classes (section-padding, glass, gradient-border, gradient-text-gold, text-gold, btn-gold, btn-gold-outline, contact-input, Poppins/Inter fonts)
+    70→- TypeScript verified: zero errors from Projects.tsx (full tsc --noEmit clean for this file)
+    71→- Dev server compiles successfully
+    72→
+    73→Stage Summary:
+    74→- Projects section completely rewritten with 9 real projects across 4 categories
+    75→- Professional card design with gradient hero areas, featured/updated badges, star counts, gold glow hover
+    76→- 5 category filters with count badges, search across title/description/tech
+    77→- Enhanced hover: image zoom, overlay with action buttons, gold border glow
+    78→- All required style classes and font families used throughout
+    79→
+    80→---
+    81→Task ID: 3
+    82→Agent: Skills Rewrite Agent
+    83→Task: Completely rewrite Skills.tsx with better categorization, gradient progress, hover descriptions
+    84→
+    85→Work Log:
+    86→- Read existing Skills.tsx (28 skills, Advanced/Intermediate/Basic categories, 64px solid-color progress rings, no descriptions)
+    87→- Reorganized 28 skills into 4 meaningful categories: Front-End Core (5), Programming (5), Computer Science (9), Dev Tools (7)
+    88→- Added unique emoji for each skill (🌐 HTML5, 🎨 CSS3, ⚡ JS, 🐍 Python, 🧮 Algorithms, ⚛️ React, etc.)
+    89→- Added proficiency descriptions for all 28 skills (e.g. "Semantic markup, accessibility, SEO-friendly structure")
+    90→- Upgraded circular progress from 64px to 80px with gradient stroke (linearGradient SVG def, two-color stops per category)
+    91→- Added golden glow on hover (box-shadow with rgba(212,175,55,0.35) on the progress ring container)
+    92→- Category color scheme: Front-End=emerald, Programming=blue, CS=amber, Dev Tools=violet (each with stroke + strokeEnd for gradient)
+    93→- Redesigned filter tabs: All 🎯, Front-End 🎨, Programming 💻, CS Fundamentals 🧠, Dev Tools 🛠️ (emoji + lucide icon)
+    94→- Filter tabs show count badge when active, compact labels on mobile
+    95→- Skill card design: emoji top-left, category badge top-right, 80px gradient progress ring, skill name, expandable description on hover, linear progress bar at bottom
+    96→- Hover-to-expand: AnimatePresence reveals proficiency description smoothly on mouse enter/leave
+    97→- Card has gradient-border, glassmorphism (glass class), category-tinted background on hover, gold ring on expand
+    98→- Section heading: "My Technical Skills" gold subtitle, "Skills & Expertise" gold gradient title, descriptive paragraph
+    99→- Category legend with gradient dots and emoji at bottom
+   100→- Extracted SkillCard as a separate component for cleanliness
+   101→- Used all required style classes (section-padding, glass, gradient-border, gradient-text-gold, text-gold, text-muted-foreground, Poppins/Inter fonts)
+   102→- TypeScript verified: zero errors from Skills.tsx in full project tsc --noEmit check
+   103→- Dev server compiles and serves successfully
+   104→
+   105→Stage Summary:
+   106→- Skills section completely rewritten with 4-category organization (Front-End Core, Programming, CS, Dev Tools)
+   107→- 28 skills each with unique emoji, proficiency description, and percentage
+   108→- 80px circular progress with SVG gradient stroke + golden glow on hover
+   109→- Hover-to-expand description reveal with AnimatePresence
+   110→- Professional filter tabs with emoji + lucide icons and active count badges
+   111→- Gradient border, glassmorphism cards, category-specific color theming (emerald/blue/amber/violet)
+   112→- All required style classes and font families used throughout
+   113→
+   114→---
+   115→Task ID: 2
+   116→Agent: Tools Rewrite Agent
+   117→Task: Completely rewrite Tools.tsx with 24 tools (dev + AI), category filters, SVG logos, AnimatePresence
+   118→
+   119→Work Log:
+   120→- Read existing Tools.tsx (12 tools, no filtering, no AI tools, generic lucide icons)
+   121→- Replaced with 24 tools across 3 categories: Development (9), AI & Productivity (13), Design (2)
+   122→- Development tools: VS Code, Git, GitHub, Chrome DevTools, Linux Terminal, Postman, npm, Vercel, Netlify
+   123→- AI tools: Claude AI, ChatGPT, Z.ai, Kimi, Grok, Perplexity, Merlin, Qwen, DeepSeek LLM, Cursor, Zencoder, GitHub Copilot, Gemini
+   124→- Design tools: Figma, Canva
+   125→- Created custom AILogo SVG component for AI tools (text-based first-letter logos with brand colors)
+   126→- Brand colors: Claude=#D97706, ChatGPT=#10A37F, Z.ai=#6366F1, Kimi=#6366F1, Grok=#1DA1F2, Perplexity=#20B2AA, Merlin=#8B5CF6, Qwen=#6366F1, DeepSeek=#4F46E5, Cursor=#D4AF37, Zencoder=#EC4899, Copilot=#6E40C9, Gemini=#4285F4
+   127→- Dev tools use appropriate lucide-react icons: Code2, GitBranch, Github, Chrome, TerminalSquare, Send, Package, Triangle, Globe
+   128→- Added 4 category filter tabs: All (24), Development (9), AI & Productivity (13), Design (2) — each with count badge
+   129→- Filter tabs use btn-gold (active) / btn-gold-outline (inactive) styling
+   130→- AnimatePresence with mode="popLayout" for smooth filtering transitions
+   131→- layoutId per card for layout animation during filter changes
+   132→- Card design: glass card-hover rounded-2xl p-5, brand color glow on hover, gold border glow, top gradient accent line
+   133→- isDarkColor utility to adjust icon backgrounds for dark brand colors (e.g., Vercel #000000)
+   134→- Section heading: "Tools I Use" gold subtitle, "My Tech Arsenal" gold gradient title, descriptive paragraph, gold divider
+   135→- Staggered animation (0.06s) on scroll with useInView
+   136→- Fixed framer-motion Variants type error: ease: 'easeOut' as const
+   137→- TypeScript verified: zero errors from Tools.tsx
+   138→- Lint verified: zero warnings from Tools.tsx
+   139→
+   140→Stage Summary:
+   141→- Tools section completely rewritten with 24 tools across 3 categories
+   142→- 13 AI tools with custom SVG text logos in brand colors
+   143→- 9 dev tools + 2 design tools with lucide-react icons
+   144→- Category filter tabs with count badges and AnimatePresence transitions
+   145→- Glassmorphism cards with brand-color glow, gold border, staggered scroll animation
+   146→- All required style classes and font families used throughout
+   147→
+   148→---
+   149→Task ID: 6
+   150→Agent: CV Section Rewrite Agent
+   151→Task: Completely rewrite CVSection.tsx with full PDF viewer, download, new-tab, page count, premium design
+   152→
+   153→Work Log:
+   154→- Read existing CVSection.tsx (placeholder viewer, wrong download link pointing to profile.jpg, no new-tab button, no page count)
+   155→- Created /api/pdf-info/route.ts API endpoint that reads resume.pdf from disk, returns pageCount, fileSize, fileName
+   156→- PDF page count extracted via regex matching `/Type /Page` entries (excluding `/Pages`)
+   157→- Rewrote CVSection.tsx with all required features:
+   158→  - View CV button: toggles inline PDF viewer using AnimatePresence with smooth height animation
+   159→  - Download CV button: creates anchor element with download attribute pointing to /resume.pdf
+   160→  - Open in New Tab button: window.open('/resume.pdf', '_blank') with noopener,noreferrer
+   161→  - PDF page count: fetched from /api/pdf-info on mount, displayed as "PDF Document • X pages"
+   162→  - File size display: "~85 KB • PDF Format" (dynamically computed)
+   163→- Inline PDF viewer: iframe pointing to /resume.pdf with 700px height, header bar with title, page nav hint, close/download/new-tab buttons, footer with file info
+   164→- Premium design: glass morphism card with gradient-border, animated gold pulse on document icon (boxShadow keyframes), FileDown icon, FileText icon
+   165→- 3 action buttons: "View CV" (btn-gold), "Download CV" (btn-gold-outline), "Open in New Tab" (outline with border-border)
+   166→- Section heading: "Resume" gold uppercase subtitle, "My Resume" gradient-text-gold with gold-glow-text, gold divider line, descriptive paragraph
+   167→- Auto-scroll to viewer when opened (scrollIntoView smooth)
+   168→- Viewer header: file name, "PDF Document • X pages" subtitle, page nav indicator (1/X), close/download/external-link icon buttons
+   169→- Viewer footer: file name • size • page count, close link
+   170→- TypeScript: zero errors (both CVSection.tsx and pdf-info/route.ts verified)
+   171→- Dev server: compiles successfully, /api/pdf-info returns 200 OK
+   172→
+   173→Stage Summary:
+   174→- CVSection.tsx completely rewritten with fully functional PDF viewing, downloading, and new-tab opening
+   175→- API endpoint /api/pdf-info provides dynamic page count and file size from the actual PDF
+   176→- Premium glassmorphism card with animated gold pulse on document icon
+   177→- Inline viewer with header bar (title, page nav, action buttons), 700px iframe, and info footer
+   178→- All 3 action buttons working: View (inline toggle), Download (direct), Open in New Tab
+   179→- All required style classes used: section-padding, animated-bg, glass, gradient-border, card-hover, gradient-text-gold, gold-glow-text, text-gold, btn-gold, btn-gold-outline, Poppins/Inter fonts, text-muted-foreground
+   180→
+   181→---
+   182→Task ID: 7
+   183→Agent: Education Rewrite Agent
+   184→Task: Completely rewrite Education.tsx with 3 timeline entries, alternating layout, rich details
+   185→
+   186→Work Log:
+   187→- Read existing Education.tsx (single timeline entry, basic design) and worklog.md for context
+   188→- Read globals.css to understand available CSS classes (timeline-line, timeline-dot, glass, gradient-border, card-hover, etc.)
+   189→- Replaced single entry with 3 detailed education entries:
+   190→  1. Islamia University of Bahawalpur — BS CS (2024–2028, current, 3rd Semester, CGPA 3.5/4.0, 12 coursework tags, 2 activities, 25% progress bar)
+   191→  2. Government College Bahawalpur — FSc Pre-Engineering (2022–2024, completed, First Division, 4 key subjects)
+   192→  3. Local Board School — Matriculation Science (2020–2022, completed, First Division, 5 key subjects)
+   193→- Alternating left/right desktop layout using CSS grid column ordering based on index parity
+   194→- StatusBadge component: green pulsing dot for "Currently Enrolled", gold CheckCircle2 for "Completed"
+   195→- ProgressBar component with animated gold gradient fill (motion.div width transition) for current degree
+   196→- CourseTags component with staggered entrance animation (0.04s delay per tag, scale+fade)
+   197→- Cards have glass + gradient-border + card-hover, icon container scales on hover
+   198→- CGPA/Grade shown with Award icon in gold-tinted badges
+   199→- Activities list with bullet points for university entry
+   200→- Section heading: "Where I Studied" gold subtitle, "Academic Background" gold gradient title, gold divider, descriptive paragraph
+   201→- TypeScript verified: zero errors from Education.tsx (full project tsc --noEmit clean for this file)
+   202→- Dev server compiles and serves 200 OK successfully
+   203→
+   204→Stage Summary:
+   205→- Education section completely rewritten with 3 rich timeline entries
+   206→- Alternating left/right desktop timeline with gold line and animated dots
+   207→- StatusBadge with green pulse dot (current) and checkmark (completed)
+   208→- Animated 25% progress bar for current BS CS degree
+   209→- Staggered course tag animations (12 coursework + 4-5 key subjects per entry)
+   210→- Glass cards with gradient border, hover effects, gold accent icons (GraduationCap, BookOpen, Award)
+   211→- All required style classes and font families used throughout
+   212→
+   213→---
+   214→Task ID: 9
+   215→Agent: Achievements Rewrite Agent
+   216→Task: Completely rewrite Achievements.tsx with mixed layout, animated counters, trophy shelf, motivational quote
+   217→
+   218→Work Log:
+   219→- Read existing Achievements.tsx (9 identical cards in flat 3x3 grid, no animated counters, no visual variety)
+   220→- Read globals.css for available style classes (glass, gradient-border, gradient-text-gold, gold-glow-text, section-padding, animated-bg, counter-value, card-hover)
+   221→- Read worklog.md for previous rewrite patterns (Services, Projects, Skills, Tools, Education)
+   222→- Replaced with mixed 3-tier layout:
+   223→  - Top Row: 3 Featured Large Cards (centered layout, 5xl/6xl/7xl numbers, p-7/p-8/p-10, decorative corner accents)
+   224→  - Trophy Shelf: animated gold gradient line with centered Trophy icon badge
+   225→  - Middle Row: 3 Medium Cards (side-by-side icon+content layout, 2xl/3xl numbers)
+   226→  - Bottom Row: 3 Medium Cards (same side-by-side layout)
+   227→- Implemented AnimatedCounter component with easeOutExpo easing, useInView trigger, requestAnimationFrame loop, configurable decimals
+   228→- Featured cards: large centered number, icon in 16/20px gold gradient container, title, description; dual-layer gold hover glow
+   229→- Medium cards: horizontal layout with icon on left, number+title inline, description below; 12/14px icon containers
+   230→- Both card types: glassmorphism, gradient-border, dual-layer gold hover glow (background overlay + box-shadow), smooth transitions
+   231→- Trophy shelf: scaleX animation with 0.6s delay, double-line gold gradient with center Trophy icon in gold glow circle
+   232→- Motivational quote at bottom: glassmorphism card with Quote decorative icons, italic gold text
+   233→- Section heading: "Milestones & Recognition" gold subtitle, "Achievements" gold gradient title with gold-glow-text, gold divider, descriptive paragraph
+   234→- Updated all 9 achievement descriptions to be more concise per spec
+   235→- Fixed framer-motion Variants type: ease arrays use `as const` assertion
+   236→- TypeScript verified: zero errors from Achievements.tsx in full project tsc --noEmit
+   237→- Dev server compiles successfully (GET / 200, ✓ Compiled)
+   238→
+   239→Stage Summary:
+   240→- Achievements section completely rewritten with mixed 3-tier visual layout
+   241→- 3 large featured cards (centered, 7xl numbers) + 6 medium cards (side-by-side, 3xl numbers)
+   242→- AnimatedCounter with easeOutExpo easing, scroll-triggered via useInView
+   243→- Trophy shelf visual separator with animated gold line and Trophy icon badge
+   244→- Motivational quote in gold italic inside glassmorphism card
+   245→- Glassmorphism + gradient borders + dual-layer gold hover glow on all cards
+   246→- All required style classes and font families used throughout
+   247→
+   248→---
+   249→Task ID: 8
+   250→Agent: Experience Rewrite Agent
+   251→Task: Completely rewrite Experience.tsx with rich timeline layout, 5 detailed entries, animations
+   252→
+   253→Work Log:
+   254→- Read existing Experience.tsx (5 generic cards in 3-col grid, no timeline, no achievements, no tech tags)
+   255→- Read worklog.md for context and globals.css for available style classes
+   256→- Replaced with 5 rich experience entries in alternating timeline layout:
+   257→  1. Front-End Web Developer (Freelance) — Jan 2025–Present, "Current" green pulse, 3 achievements, 6 tech tags
+   258→  2. Open Source Contributor (GitHub Community) — Sep 2024–Present, "Active" green pulse, 3 achievements, 3 tech tags
+   259→  3. Academic Project Developer (University Coursework) — Sep 2024–Present, "Ongoing" amber, 3 achievements, 7 tech tags
+   260→  4. Self-Taught Developer (Continuous Learning) — Jan 2024–Present, "Continuous" sky, 3 achievements, 5 tech tags
+   261→  5. AI-Powered Development Enthusiast (AI Tools Explorer) — Mar 2024–Present, "Exploring" violet, 3 achievements, 6 tech tags
+   262→- Timeline layout: vertical gold gradient line on left (mobile) / center (desktop), cards alternate left/right on desktop using CSS grid
+   263→- Each card: glass + gradient-border + card-hover, 14x14 icon container with gold gradient, status badge (top-right, colored dot + pulse), title, role, Clock duration, description, CheckCircle2 achievement bullets, tech tags
+   264→- Hover effects: icon container scale+glow, title color shifts to gold, decorative corner gradient fades in
+   265→- Staggered scroll animations: cards (0.12s delay each), timeline nodes (0.12s delay + 0.3s base), gold line (scaleY 1.2s)
+   266→- Timeline end cap: gold gradient circle with Code2 icon and glow
+   267→- Section heading: "What I've Been Doing" gold subtitle, "Experience" gradient-text-gold + gold-glow-text, gold divider, descriptive paragraph
+   268→- Status badge system: 4 color schemes (green/amber/sky/violet) with dot color, background, text color, pulse toggle
+   269→- Extracted ExperienceCard as separate component for cleanliness
+   270→- Fixed framer-motion Variants type: ease strings use `as const` assertion
+   271→- TypeScript verified: zero errors from Experience.tsx in full project tsc --noEmit
+   272→- ESLint verified: zero warnings
+   273→- Dev server compiles successfully (✓ Compiled, GET / 200)
+   274→
+   275→Stage Summary:
+   276→- Experience section completely rewritten with 5 rich timeline entries
+   277→- Alternating left/right desktop timeline with gold gradient vertical line and animated dots
+   278→- Each card: glassmorphism, gradient border, status badge (green/amber/sky/violet), icon, title, role, duration, description, 3 achievements, tech tags
+   279→- Hover: gold glow on icon, title shifts to gold, decorative corner glow appears
+   280→- Staggered scroll animations (cards + nodes + line), timeline end cap with gold Code2 icon
+   281→- All required style classes and font families used throughout
+   282→
+   283→---
+   284→Task ID: 10
+   285→Agent: Contact Rewrite Agent
+   286→Task: Rewrite Contact.tsx location section with real Google Map, Bahawalpur description, city highlights, and add WhatsApp
+   287→
+   288→Work Log:
+   289→- Read existing Contact.tsx (placeholder map with MapPin icon, no real map, no description, no WhatsApp)
+   290→- Added MessageCircle import from lucide-react
+   291→- Added WhatsApp entry to contactInfo array (+92 303 6510712, wa.me/923036510712)
+   292→- Replaced placeholder map section (lines 379-414) with:
+   293→  - Real embedded Google Maps iframe for Bahawalpur, Pakistan (h-64, rounded-xl, lazy loading)
+   294→  - "Bahawalpur — The City of Palaces" heading with gold gradient
+   295→  - Three-paragraph description covering royal heritage, education hub, and cultural richness
+   296→  - 4 City Highlights mini-cards in 1/2-column grid: Royal Heritage, Education Hub, Cholistan Desert, Cultural Richness
+   297→  - Each mini-card: emoji, title, description, gold-tinted border, hover glow, staggered entrance animation
+   298→  - Retained "Open in Google Maps" btn-gold-outline link
+   299→- Fixed 3 pre-existing framer-motion Variants type errors (ease arrays/strings → `as const`)
+   300→- Kept existing Contact Information card and Send a Message form unchanged
+   301→- Used all required style classes (section-padding, animated-bg, glass, gradient-border, gradient-text-gold, gold-glow-text, text-gold, btn-gold, btn-gold-outline, contact-input, Poppins/Inter fonts, text-muted-foreground)
+   302→- TypeScript verified: zero errors from Contact.tsx
+   303→- Dev server compiles successfully (✓ Compiled)
+   304→
+   305→Stage Summary:
+   306→- Location section upgraded from placeholder to real Google Maps iframe + rich Bahawalpur description
+   307→- 4 City Highlights mini-cards with emoji, hover glow, staggered animations
+   308→- WhatsApp added to contact info with MessageCircle icon
+   309→- 3 pre-existing framer-motion type errors fixed (ease `as const`)
+   310→- All required style classes and font families used throughout
+   311→
+   312→---
+   313→Task ID: 12
+   314→Agent: Share Portfolio Rewrite Agent
+   315→Task: Completely rewrite SharePortfolio.tsx with premium "Share The Love" design, card-style buttons, QR code, toast notifications
+   316→
+   317→Work Log:
+   318→- Read existing SharePortfolio.tsx (basic design: small circle share buttons in a row, 6 platforms, no WhatsApp/Reddit, no QR code, no toast)
+   319→- Read globals.css for available CSS classes (share-btn, glass, gradient-border, btn-gold-outline, contact-input, section-padding, animated-bg, gradient-text-gold, gold-glow-text, text-gold, text-muted-foreground)
+   320→- Completely rewrote with premium 2-column split card layout (left: info + QR, right: share grid)
+   321→- Added all 8 share platforms with correct URLs:
+   322→  - LinkedIn: linkedin.com/in/muhammad-ahmed-761297353 (direct profile link)
+   323→  - WhatsApp: wa.me/923036510712?text=... (sends message to Ahmed's number)
+   324→  - Facebook: facebook.com/share/1EFmyHzKGF/ (specific share link)
+   325→  - Twitter/X: twitter.com/intent/tweet with URL + title params
+   326→  - Telegram: t.me/share/url with URL + title params
+   327→  - Email: mailto with subject + body
+   328→  - Reddit: reddit.com/submit with URL + title
+   329→  - Copy Link: clipboard API with fallback
+   330→- Each share button is a card-style button (not circle) with:
+   331→  - Platform-specific brand color accent bar on left edge (animated scaleY on scroll)
+   332→  - Icon in tinted container + platform name + description text + hover arrow
+   333→  - Brand color glow shadow on hover (whileHover boxShadow via framer-motion)
+   334→  - Scale animation (hover: 1.04, active: 0.98) + icon container scale 1.10
+   335→  - Hover background tint + text color shift to brand color
+   336→- 2x4 grid layout (2 columns on sm+, 1 column on mobile)
+   337→- Left side content:
+   338→  - Heart icon in gold gradient container + "Share the Love" heading + subtitle
+   339→  - Descriptive paragraph about why sharing matters
+   340→  - Portfolio URL preview card with LinkIcon, truncated URL, Copy button (btn-gold-outline)
+   341→  - QR Code: glass + gradient-border rounded-2xl container, /qr-code.jpeg image, QrCode icon label "Scan to visit my portfolio"
+   342→- Toast notification: "Thank you for sharing!" with platform name via sonner toast.success (duration 3000ms)
+   343→- Section heading: "Spread the Word" gold subtitle, "Share My Portfolio" gradient-text-gold + gold-glow-text, gold divider, descriptive paragraph
+   344→- Staggered animations: heading elements (0.1s delay each), main card, share buttons (0.08s per button), QR code
+   345→- Extracted ShareButton as separate component for cleanliness
+   346→- All framer-motion ease strings use `as const` assertion
+   347→- TypeScript verified: zero errors from SharePortfolio.tsx (full project tsc --noEmit clean)
+   348→- ESLint verified: zero warnings
+   349→- Dev server compiles successfully (✓ Compiled)
+   350→
+   351→Stage Summary:
+   352→- SharePortfolio completely rewritten from basic circles to premium 2-column split card
+   353→- 8 card-style share buttons with brand colors, accent bars, glow hover effects, staggered scroll animations
+   354→- Left side: "Share the Love" info panel + URL preview with copy button + QR code display
+   355→- Right side: 2x4 grid of platform-specific share cards with icon + name + description + hover arrow
+   356→- Toast notification on every share action via sonner
+   357→- All required style classes and font families used throughout
+   358→
+   359→---
+   360→Task ID: 11
+   361→Agent: Newsletter Rewrite Agent
+   362→Task: Completely rewrite Newsletter.tsx with premium subscription card design, floating shapes, sparkle effects
+   363→
+   364→Work Log:
+   365→- Read existing Newsletter.tsx (max-w-2xl centered card, flashy gold SVG pattern header, 3 features, no left/right split)
+   366→- Read worklog.md for context and globals.css for available style classes (newsletter-wrapper, contact-input, glass, gradient-border, etc.)
+   367→- Replaced with full-width premium subscription card (max-w-5xl) with left content + right form layout on desktop
+   368→- Removed flashy gold pattern header entirely
+   369→- Added subtle animated gradient background (dark gold to transparent, 10s infinite loop via framer-motion)
+   370→- Created FloatingShape component: animated geometric shapes (circles, diamonds) floating with y-offset + rotation, positioned in right decorative area (hidden on mobile)
+   371→- 5 floating shapes: 2 circles, 2 diamonds, 1 tiny filled circle — each with unique delay/duration
+   372→- Created SparkleField component: 12 CSS-only sparkle dots with `sparkle-pulse` keyframe animation (opacity + scale), staggered delays
+   373→- Badge: "Stay Connected" with Bell icon, gold border, uppercase, gold text
+   374→- Heading: "Get Notified About" + gradient-text-gold "New Projects, Articles & Portfolio Updates"
+   375→- Description: "Join 500+ developers..." with text-muted-foreground
+   376→- 5 feature items with dedicated lucide icons (Rocket, Lightbulb, BookOpen, Trophy, TrendingUp) in gold-tinted icon containers with hover border change
+   377→- Privacy note with Shield icon
+   378→- Right sidebar form card: glass morphism, Mail icon header, "Subscribe Now" + "Free forever" text
+   379→- Email input + Subscribe button using newsletter-wrapper (flex-col on mobile, flex-row on sm+)
+   380→- Subscriber count with Users icon + green pulse dot
+   381→- Trust signals row: "No spam" + "Weekly digest" (CheckCircle2) + "RSS available" (Rss)
+   382→- All animations: custom variants with fadeUp/fadeIn, staggered delays per element, useInView triggers
+   383→- Zero emojis in code — all lucide-react icons (Mail, Bell, Users, CheckCircle2, ArrowRight, Sparkles, BookOpen, TrendingUp, Shield, Rss, Rocket, Lightbulb, Trophy)
+   384→- Used all required style classes: section-padding, animated-bg, glass, gradient-border, gradient-text-gold, gold-glow-text, text-gold, btn-gold, contact-input, newsletter-wrapper, Poppins/Inter fonts, text-muted-foreground
+   385→- Fixed FloatingShape TypeScript error: added children?: React.ReactNode to props type
+   386→- TypeScript verified: zero errors from Newsletter.tsx in full project tsc --noEmit
+   387→- Dev server compiles successfully (✓ Compiled, 200 OK)
+   388→
+   389→Stage Summary:
+   390→- Newsletter section completely rewritten as premium subscription card
+   391→- Full-width layout with left content area + right sticky form card on desktop, stacked on mobile
+   392→- Animated floating geometric shapes (circles, diamonds) with CSS-only sparkle field
+   393→- Subtle animated gradient background (dark gold to transparent, 10s cycle)
+   394→- 5 feature items with dedicated lucide icons, "Stay Connected" badge, privacy note
+   395→- Right sidebar: glass morphism form card with trust signals, subscriber count with green pulse
+   396→- Zero emojis in code, all lucide-react icons used throughout
+   397→- All required style classes and font families used
+   398→
+   399→---
+   400→Task ID: 13
+   401→Agent: Footer Rewrite Agent
+   402→Task: Completely rewrite Footer.tsx with 5-column premium layout, all socials, QR code, bottom bar
+   403→
+   404→Work Log:
+   405→- Read existing Footer.tsx (4-column layout, 3 social links only, no brand column, no QR code, emoji Heart in copyright)
+   406→- Read worklog.md for context, globals.css for style classes, Navigation.tsx for "MA" logo style
+   407→- Confirmed QR code exists at /public/qr-code.jpeg
+   408→- Completely rewrote Footer.tsx with 5-column responsive grid (1→2→3→5 columns):
+   409→  - Column 1 (Brand): MA gold circle logo matching navbar, "Muhammad Ahmed" name, "Front-End Web Developer" title, tagline, 60x60px QR code with "Scan me" label
+   410→  - Column 2 (Quick Links): Home, About, Skills, Services, Projects, Contact — smooth scroll via scrollIntoView
+   411→  - Column 3 (More): Education, Experience, Journey, Achievements, Blog, FAQ, Resume — smooth scroll
+   412→  - Column 4 (Services): 6 items with gold dot bullets — Front-End Development, Responsive Design, Landing Pages, Portfolio Websites, Performance Optimization, SEO-Friendly Front-End
+   413→  - Column 5 (Connect): Email (ahmed.arif.cs@gmail.com), Phone (+92 303 6510712), Location (Bahawalpur, Pakistan), 5 social icons in a row
+   414→- Created custom SVG social icons for WhatsApp (chat bubble), Facebook (f), Instagram (camera/rect) — all brand-inspired stroke icons
+   415→- All 5 socials: GitHub, LinkedIn, WhatsApp, Facebook, Instagram with correct URLs
+   416→- Social icons: 36px (h-9 w-9) circles with gold border (border-gold/30), gold/5 bg, gold glow shadow on hover (16px rgba glow)
+   417→- Extracted SocialIcon component with configurable size for reuse (large in Connect column, small/7×7 in bottom bar)
+   418→- Bottom bar: gold gradient divider line (via-transparent from/to), 3-section layout
+   419→  - Left: "© 2025 Muhammad Ahmed. All Rights Reserved. Crafted with" + lucide Heart icon + "and lots of" + lucide Coffee icon
+   420→  - Center: subtle 28px social icon row (text-foreground/35, hover:text-gold)
+   421→  - Right: "Back to Top" motion.button with ArrowUp, gold border/glow, whileHover/whileTap animations
+   422→- Gold accent line at very top (2px height, gradient from-transparent via-gold to-transparent)
+   423→- Column titles: uppercase tracking-widest text-gold with Inter font
+   424→- Links: text-foreground/70 with hover:text-gold transition
+   425→- Framer Motion: containerVariants (staggerChildren 0.08) + itemVariants (fadeUp 0.45s) triggered by whileInView once
+   426→- All required style classes used: glass, text-gold, gradient-text-gold, font-poppins, font-inter
+   427→- TypeScript verified: zero errors from Footer.tsx in full project tsc --noEmit
+   428→- Dev server compiles successfully (✓ Compiled)
+   429→
+   430→Stage Summary:
+   431→- Footer completely rewritten with premium 5-column responsive layout
+   432→- Brand column with MA logo, name, tagline, and QR code
+   433→- All 5 social networks with custom SVG icons (WhatsApp, Facebook, Instagram) + GitHub, LinkedIn
+   434→- 36px gold-bordered social icon circles with glow on hover
+   435→- Bottom bar with lucide Heart + Coffee icons (no emojis), centered social row, Back to Top button
+   436→- Glass background, gold accent line, staggered framer-motion entrance animations

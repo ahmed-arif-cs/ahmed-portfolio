@@ -33,10 +33,14 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const DROPDOWN_ITEMS: DropdownItem[] = [
+  { label: "Tools", href: "#tools" },
+  { label: "GitHub", href: "#github" },
   { label: "Education", href: "#education" },
-  { label: "Journey", href: "#journey" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Experience", href: "#experience" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Blog", href: "#blog" },
+  { label: "Resume", href: "#cv" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 const ALL_SECTION_IDS = [

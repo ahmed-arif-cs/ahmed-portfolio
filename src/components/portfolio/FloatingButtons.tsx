@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { ArrowUp, ArrowDown, Sun, Moon } from "lucide-react";
+import { ArrowUp, ArrowDown, Sun, Moon, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
@@ -95,6 +95,29 @@ export default function FloatingButtons() {
       role="group"
       aria-label="Floating actions"
     >
+      {/* ---- WhatsApp Button ---- */}
+      <motion.a
+        href="https://wa.me/923036510712"
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, scale: 0.6, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: "easeOut", delay: 0.05 }}
+        className="
+          flex h-12 w-12 items-center justify-center
+          rounded-full border border-green-500/40 bg-green-500/10 text-green-500
+          backdrop-blur-md
+          transition-all duration-300
+          hover:border-green-500/70 hover:bg-green-500/20
+          hover:shadow-[0_0_25px_rgba(34,197,94,0.35)]
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500
+        "
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+      >
+        <MessageCircle size={20} />
+      </motion.a>
+
       {/* ---- Scroll to Top ---- */}
       <AnimatePresence>
         {showScrollTop && (
