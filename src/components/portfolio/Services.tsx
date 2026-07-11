@@ -261,7 +261,7 @@ export default function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="section-padding relative animated-bg"
+      className="section-padding relative"
     >
       <div className="max-w-7xl mx-auto">
         {/* ---- Section Heading ---- */}
@@ -330,10 +330,7 @@ export default function Services() {
                     className="gradient-border group"
                   >
                     <div className="glass rounded-2xl p-6 sm:p-7 flex flex-col h-full relative overflow-hidden cursor-default transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] hover:-translate-y-1">
-                      {/* --- Icon Watermark (background) --- */}
-                      <div className="absolute -right-3 -bottom-3 opacity-[0.05] pointer-events-none select-none group-hover:opacity-[0.08] transition-opacity duration-500">
-                        <Icon className="w-24 h-24" />
-                      </div>
+
 
                       {/* --- Hover Glow Overlay --- */}
                       <div
